@@ -1,6 +1,22 @@
 Welcome to the Moodify wiki!
 
-**Proposal:**
+# **Proposal**
+
+
+***
+
+### **Done By-**
+
+ **Group 2**
+
+**Akanksh Ramanagara Vijaykumar- gs4561**
+
+**Saijyoti Gurulingappa Meti- qr8600**
+
+ **Jaidev Sai Sunkara- kk7405**
+
+
+***
 
 **1 App Purpose:**
 
