@@ -179,6 +179,8 @@ To find songs that closely match the desired emotional qualities, the Nearest Ne
 
 After finding the songs that are closest to the emotional preset, the system returns a list of recommended songs. These songs are expected to evoke the desired emotion based on how closely their audio characteristics match the preset values.
 
+The process of mapping emotions to songs is essentially about translating the qualitative nature of emotions into quantitative audio characteristics. By using predefined emotion presets, the system can compare the characteristics of songs and find those that best match the emotional qualities associated with the user's desired state. This approach leverages the relationship between musical features (like tempo, energy, and valence) and human emotional perception to deliver emotionally resonant song recommendations.
+
 
 
 
