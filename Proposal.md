@@ -179,6 +179,27 @@ To find songs that closely match the desired emotional qualities, the Nearest Ne
 * Search for Similar Audio Characteristics: The algorithm searches for songs in a multi-dimensional space where each dimension represents one of the audio features (like energy, danceability, etc.). It identifies songs whose audio feature values are closest to the target values from the emotion presets.
 * Distance Metric: The similarity between songs and the target emotional preset is usually measured using a distance metric (e.g., Euclidean distance). Songs with feature values closer to the preset are considered better matches.
 
+Rules for emotion mapping:
+
+emotion_presets = {
+
+    'Angry': {'acousticness': 0.2, 'danceability': 0.6, 'energy': 0.8, 'instrumentalness': 0.1, 'valence': 0.3, 'tempo': 140.0},
+
+    'Disgust': {'acousticness': 0.5, 'danceability': 0.3, 'energy': 0.4, 'instrumentalness': 0.2, 'valence': 0.2, 'tempo': 100.0},
+
+    'Fear': {'acousticness': 0.7, 'danceability': 0.3, 'energy': 0.2, 'instrumentalness': 0.5, 'valence': 0.1, 'tempo': 90.0},
+
+    'Happy': {'acousticness': 0.4, 'danceability': 0.8, 'energy': 0.7, 'instrumentalness': 0.1, 'valence': 0.9, 'tempo': 120.0},
+
+    'Sad': {'acousticness': 0.8, 'danceability': 0.2, 'energy': 0.2, 'instrumentalness': 0.3, 'valence': 0.1, 'tempo': 80.0},
+
+    'Surprise': {'acousticness': 0.4, 'danceability': 0.7, 'energy': 0.6, 'instrumentalness': 0.2, 'valence': 0.7, 'tempo': 130.0},
+
+    'Neutral': {'acousticness': 0.5, 'danceability': 0.5, 'energy': 0.5, 'instrumentalness': 0.2, 'valence': 0.5, 'tempo': 110.0},
+
+}
+
+
 4.⁠ ⁠Returning Recommended Songs
 
 After finding the songs that are closest to the emotional preset, the system returns a list of recommended songs. These songs are expected to evoke the desired emotion based on how closely their audio characteristics match the preset values.
