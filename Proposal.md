@@ -145,25 +145,42 @@ Moodify retrieves photos from the Facebook Graph API, stores them in Firestore, 
 
 ### **5 Song Recommendation Logic:**
 
-The recommendation system in Moodify plays a key role in matching detected emotions to music genres or specific songs, enhancing the user's listening experience based on their emotional state. 
+The overall approach to mapping emotions to songs involves finding songs whose audio characteristics align with the emotional qualities desired by the user. Here’s a step-by-step explanation of how this mapping from emotion to song is achieved:
 
-Emotion Detection: When the Google Vision API detects an emotion like joy, sadness, anger, or surprise in a user’s photo, it identifies the dominant emotion present.
+1.⁠ ⁠Defining Emotion Presets
 
-Emotion-to-Genre Mapping: Each detected emotion is mapped to a specific music genre or a set of songs that aligns with that emotional tone. The recommendation system uses this mapping logic to decide which types of songs best suit the emotion:
+The first step is to establish a set of emotion presets, which represent how different emotions can be translated into specific musical characteristics. These presets are created by mapping various emotions (such as Happy, Sad, Angry, etc.) to numerical values for audio features:
 
-* Joy: Triggering genres like upbeat pop, dance, or electronic music that are energetic and positive.
-* Sadness: Suggesting mellow or acoustic tracks with slower tempos, often from genres like indie, soft rock, or ballads that evoke introspection and calmness.
-* Anger: Recommending intense music such as hard rock, rap, or metal that matches the high energy of the emotion.
-* Surprise: Offering dynamic or eclectic genres, such as experimental, jazz, or alternative, to match the unpredictability of this emotion.
-* Neutral/Calm: Providing a balance of genres, like lo-fi or chillhop, which promote relaxation and are neither too energetic nor too 
-mellow.
-
-Personalized Recommendations: The recommendation system uses the Spotify or YouTube API to find specific songs from these genres that match the user's detected emotional state. The API call includes parameters for music styles, mood-based categories, or specific track IDs.
+* Acousticness: Degree of acoustic sound (higher values for calmer emotions like Sad, lower for intense emotions like Angry).
+* Danceability: How suitable the song is for dancing (higher values for positive emotions like Happy).
+* Energy: Intensity or activity level (higher values for emotions like Angry, lower for emotions like Fear).
+* Instrumentalness: Whether the track is mostly instrumental or has vocals.
+* Valence: Indicates how positive or negative the track sounds (higher for Happy, lower for Sad).
+* Tempo: Speed of the song in beats per minute (BPM) (higher tempo for Surprise, lower for Sad).
 
 
-Dynamic Playlist Creation: Based on the user's detected emotion, the system may curate a dynamic playlist with songs that fit their current mood. For example, if the system detects joy, it might generate a playlist with energetic, uplifting songs from artists in the pop or dance genres.
+These presets serve as target values for each emotion, providing a reference point for the kind of musical characteristics that typically correspond to those feelings.
 
-Song Recommendation Delivery: Once the API fetches the recommended songs, they are displayed to the user within the Moodify app. This ensures the user gets a music experience that reflects their current feelings, enhancing emotional resonance through music.
+2.⁠ ⁠Matching Songs to Emotional Characteristics
 
-This emotion-to-genre mapping allows Moodify to provide not just random song suggestions but emotionally tailored playlists, making the music recommendations feel more personal and meaningful for the user.
+Once the emotion presets are established, the process of finding songs that match these emotional qualities begins:
+
+* Filter the Dataset: The system can filter the song dataset based on the user's preferences, such as genre (e.g., Pop, Jazz) and release year range. This narrows down the pool of potential songs.
+* Use Audio Features as Input: The audio features of each song in the filtered dataset (e.g., acousticness, danceability, energy, etc.) are compared against the target values defined by the emotion presets.
+
+3.⁠ ⁠Finding the Closest Matching Songs
+
+To find songs that closely match the desired emotional qualities, the Nearest Neighbors algorithm is employed:
+
+* Search for Similar Audio Characteristics: The algorithm searches for songs in a multi-dimensional space where each dimension represents one of the audio features (like energy, danceability, etc.). It identifies songs whose audio feature values are closest to the target values from the emotion presets.
+* Distance Metric: The similarity between songs and the target emotional preset is usually measured using a distance metric (e.g., Euclidean distance). Songs with feature values closer to the preset are considered better matches.
+
+4.⁠ ⁠Returning Recommended Songs
+
+After finding the songs that are closest to the emotional preset, the system returns a list of recommended songs. These songs are expected to evoke the desired emotion based on how closely their audio characteristics match the preset values.
+
+
+
+
+
 
