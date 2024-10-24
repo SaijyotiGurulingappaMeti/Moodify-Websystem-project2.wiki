@@ -79,12 +79,16 @@ Song Recommendation through Emotion Mapping:
 
 ### **Overall Working of the Web Application:**
 
-![WhatsApp Image 2024-10-23 at 14 46 04](https://github.com/user-attachments/assets/916f1c9a-0026-45a8-a49d-4f0435ce7746)
+
+<img width="1321" alt="Screenshot 2024-10-24 at 10 45 24 AM" src="https://github.com/user-attachments/assets/640f490b-9194-4075-b7b0-6a7d47230d13">
 
 
 
 
-![WhatsApp Image 2024-10-23 at 14 36 59](https://github.com/user-attachments/assets/cb68e36c-5859-4a88-9b24-1e12757890d7)
+
+
+<img width="1418" alt="Screenshot 2024-10-24 at 10 44 06 AM" src="https://github.com/user-attachments/assets/5f24139f-bbcf-4eaf-87cc-d6df0a43df35">
+
 
 
 
