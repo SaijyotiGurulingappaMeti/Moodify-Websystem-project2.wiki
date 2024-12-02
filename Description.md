@@ -39,4 +39,41 @@
 * Major code file and its function.
 
 Our major code file is: Server.js
+
 The following are its functionality: 
+
+1. **Pinterest API Integration**:
+
+* Users can log in with their Pinterest accounts to retrieve and store user details and saved pins in Firestore.
+* The /auth/login and /auth/pins endpoints handle authentication and pin fetching, including pagination support.
+
+2. **Google Vision API**:
+
+* Detects emotions from images (pins) through facial analysis using the Vision API.
+* Processes emotions like joy, sorrow, anger, and surprise and determines the most probable emotion.
+
+3. **Generative AI Integration (Google Gemini)**:
+
+* Generates music attribute preferences (e.g., tempo, energy, danceability) based on detected emotions.
+* Recommends Spotify tracks using these attributes and the specified genre.
+
+4. **Spotify API Integration**:
+
+* Authenticates using client credentials and fetches detailed Spotify track data matching recommendations from the AI model.
+
+5. **Firestore Database**:
+
+* Stores user data, pin data, detected emotions, and associated Spotify track recommendations.
+* Supports operations like fetching, saving, updating, and deleting music data tied to specific pins and users.
+
+6. **Session Management**:
+
+* Maintains user authentication state and access tokens for Pinterest and Spotify using express-session.
+
+7. **Dynamic Music Recommendations**:
+
+* Combines emotion detection, AI-based music preference generation, and Spotify's vast music library to provide personalized song recommendations for each pin.
+
+8. **RESTful APIs for Frontend**:
+
+* APIs for managing user sessions, retrieving pins, analyzing images, fetching recommended tracks, and managing database records for smooth frontend integration.
