@@ -37,8 +37,9 @@ We are using the ERN (Express, React, NodeJS) stack to build the SPA. The app wi
 
 Login/Sign-Up Page:
 
+<img width="1470" alt="Screenshot 2024-12-02 at 15 28 41" src="https://github.com/user-attachments/assets/55dc54ca-921f-42c8-8c62-8601ca297e6d">
 
-<img width="1470" alt="Screenshot 2024-12-02 at 08 16 06" src="https://github.com/user-attachments/assets/1ef331df-6778-47eb-aa2b-ede9642c6f38">
+
 
 
 
@@ -50,7 +51,8 @@ Login/Sign-Up Page:
 Pinterest Authorization:
 
 
-<img width="1462" alt="Screenshot 2024-12-02 at 08 18 16" src="https://github.com/user-attachments/assets/5e5dbc0d-64ac-449e-8145-3f2d386b54ef">
+
+<img width="1470" alt="Screenshot 2024-12-02 at 15 30 48" src="https://github.com/user-attachments/assets/35c28dc0-024d-4ee2-bcbf-ccc105267e6a">
 
 
 
@@ -60,7 +62,7 @@ Pinterest Authorization:
 Application Landing Page with User's Saved Pins:
 
 
-<img width="1470" alt="Screenshot 2024-12-02 at 08 18 35" src="https://github.com/user-attachments/assets/57d2bb2f-5ac7-4473-921e-d65314449d18">
+<img width="1470" alt="Screenshot 2024-12-02 at 15 31 03" src="https://github.com/user-attachments/assets/834262db-c556-46ae-9fa0-897a37e17da6">
 
 
 
@@ -70,22 +72,34 @@ Application Landing Page with User's Saved Pins:
 Song Recommendation through Emotion Mapping via Gemini API:
 
 
-<img width="1470" alt="Screenshot 2024-12-02 at 08 21 28" src="https://github.com/user-attachments/assets/d6ec9001-80a8-4215-83e5-c4ba69418489">
+<img width="1470" alt="Screenshot 2024-12-02 at 15 31 39" src="https://github.com/user-attachments/assets/99e90e30-896b-40b2-9edb-49eee8a41b24">
+
 
 
 
 One more Image with Recommended Tracks: 
 
 
+<img width="1470" alt="Screenshot 2024-12-02 at 15 33 34" src="https://github.com/user-attachments/assets/8570ee64-cff2-4011-8fd7-bb1591b73bcd">
+
+
+
+
 ***
 
 
 Logout Functionality:
+<img width="1470" alt="Screenshot 2024-12-02 at 15 34 09" src="https://github.com/user-attachments/assets/579d91cc-15d5-4ae2-a460-acdcb3036615">
 
-<img width="1470" alt="Screenshot 2024-12-02 at 08 19 09" src="https://github.com/user-attachments/assets/747af47c-c965-4859-8e66-12c137005911">
+
 
 ***
 
+History Page:
+
+<img width="1470" alt="Screenshot 2024-12-02 at 15 33 55" src="https://github.com/user-attachments/assets/fb14edfb-4ee0-4848-bc38-6224dffa393c">
+
+***
 
 
 
@@ -93,14 +107,16 @@ Logout Functionality:
 ### **Overall Working of the Web Application:**
 
 
-<img width="1321" alt="Screenshot 2024-10-24 at 10 45 24 AM" src="https://github.com/user-attachments/assets/640f490b-9194-4075-b7b0-6a7d47230d13">
+
+
+<img width="1365" alt="Screenshot 2024-12-02 at 3 13 27 PM" src="https://github.com/user-attachments/assets/cf45725c-bb50-4f04-a84e-fb1b46f68882">
 
 
 
 
+<img width="1424" alt="Screenshot 2024-12-02 at 3 16 06 PM" src="https://github.com/user-attachments/assets/d69ed18d-282c-44db-be53-db3f79b1f074">
 
 
-<img width="1418" alt="Screenshot 2024-10-24 at 10 44 06 AM" src="https://github.com/user-attachments/assets/5f24139f-bbcf-4eaf-87cc-d6df0a43df35">
 
 
 
