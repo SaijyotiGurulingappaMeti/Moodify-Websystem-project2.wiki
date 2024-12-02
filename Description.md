@@ -36,4 +36,7 @@
 ***
 
 
-* major code file and its function.
+* Major code file and its function.
+
+Our major code file is: Server.js
+The following are its functionality: 
