@@ -28,7 +28,7 @@ Once the emotional analysis is complete, the app leverages the Spotify API to pr
 
 ### **2 Framework and Platform Choices:**
 
-We are using the ERN (Express, React, NodeJS) stack to build the SPA. The app will be deployed using Google Cloud Run or Google App Engine for a seamless, serverless deployment. We chose Firestore for its real-time capabilities and ease of integration with Google Cloud services.
+We are using the ERN (Express, React, NodeJS) stack to build the SPA. The app will be deployed using Google Cloud Run for a seamless, serverless deployment. We chose Firestore database for its real-time capabilities and ease of integration with Google Cloud services.
 
 
 ***
@@ -165,65 +165,14 @@ The tracks recommended by the Gemini API are then sent to the Spotify API, which
 
 ### **5 Song Recommendation Logic:**
 
-The overall approach to mapping emotions to songs involves finding songs whose audio characteristics align with the emotional qualities desired by the user. Here’s a step-by-step explanation of how this mapping from emotion to song is achieved:
+The Dominant Emotion retrieved from the user pin is sent to Gemini API for it to set the acoustics, danceability, energy and tempo
 
-1.⁠ ⁠Defining Emotion Presets
-
-The first step is to establish a set of emotion presets, which represent how different emotions can be translated into specific musical characteristics. These presets are created by mapping various emotions (such as Happy, Sad, Angry, etc.) to numerical values for audio features:
-
-* Acousticness: Degree of acoustic sound (higher values for calmer emotions like Sad, lower for intense emotions like Angry).
-* Danceability: How suitable the song is for dancing (higher values for positive emotions like Happy).
-* Energy: Intensity or activity level (higher values for emotions like Angry, lower for emotions like Fear).
-* Instrumentalness: Whether the track is mostly instrumental or has vocals.
-* Valence: Indicates how positive or negative the track sounds (higher for Happy, lower for Sad).
-* Tempo: Speed of the song in beats per minute (BPM) (higher tempo for Surprise, lower for Sad).
+<img width="764" alt="Screenshot 2024-12-02 at 15 12 46" src="https://github.com/user-attachments/assets/798ac608-c8ab-45da-b024-0b4f5f7fc55b">
 
 
-These presets serve as target values for each emotion, providing a reference point for the kind of musical characteristics that typically correspond to those feelings.
+***
 
-2.⁠ ⁠Matching Songs to Emotional Characteristics
+These values are then sent as a prompt to Gemini API to recommend songs, it will return the Song Title and Artist Name, this is then sent to Spotify API to fetch Track ID and Track Link for it to be played and stored in FirestoreDB.
 
-Once the emotion presets are established, the process of finding songs that match these emotional qualities begins:
-
-* Filter the Dataset: The system can filter the song dataset based on the user's preferences, such as genre (e.g., Pop, Jazz) and release year range. This narrows down the pool of potential songs.
-* Use Audio Features as Input: The audio features of each song in the filtered dataset (e.g., acousticness, danceability, energy, etc.) are compared against the target values defined by the emotion presets.
-
-3.⁠ ⁠Finding the Closest Matching Songs
-
-To find songs that closely match the desired emotional qualities, the Nearest Neighbors algorithm is employed:
-
-* Search for Similar Audio Characteristics: The algorithm searches for songs in a multi-dimensional space where each dimension represents one of the audio features (like energy, danceability, etc.). It identifies songs whose audio feature values are closest to the target values from the emotion presets.
-* Distance Metric: The similarity between songs and the target emotional preset is usually measured using a distance metric (e.g., Euclidean distance). Songs with feature values closer to the preset are considered better matches.
-
-Rules for emotion mapping:
-
-emotion_presets = {
-
-    'Angry': {'acousticness': 0.2, 'danceability': 0.6, 'energy': 0.8, 'instrumentalness': 0.1, 'valence': 0.3, 'tempo': 140.0},
-
-    'Disgust': {'acousticness': 0.5, 'danceability': 0.3, 'energy': 0.4, 'instrumentalness': 0.2, 'valence': 0.2, 'tempo': 100.0},
-
-    'Fear': {'acousticness': 0.7, 'danceability': 0.3, 'energy': 0.2, 'instrumentalness': 0.5, 'valence': 0.1, 'tempo': 90.0},
-
-    'Happy': {'acousticness': 0.4, 'danceability': 0.8, 'energy': 0.7, 'instrumentalness': 0.1, 'valence': 0.9, 'tempo': 120.0},
-
-    'Sad': {'acousticness': 0.8, 'danceability': 0.2, 'energy': 0.2, 'instrumentalness': 0.3, 'valence': 0.1, 'tempo': 80.0},
-
-    'Surprise': {'acousticness': 0.4, 'danceability': 0.7, 'energy': 0.6, 'instrumentalness': 0.2, 'valence': 0.7, 'tempo': 130.0},
-
-    'Neutral': {'acousticness': 0.5, 'danceability': 0.5, 'energy': 0.5, 'instrumentalness': 0.2, 'valence': 0.5, 'tempo': 110.0},
-
-}
-
-
-4.⁠ ⁠Returning Recommended Songs
-
-The dominant emotion is sent to the Google Gemini API, which provides personalized track recommendations.
-Gemini’s AI leverages deep music analysis and user context to generate track suggestions aligned with the emotional presets.
-
-
-
-
-
-
+<img width="788" alt="Screenshot 2024-12-02 at 15 13 07" src="https://github.com/user-attachments/assets/a3bba151-7fe3-4ace-8e66-e2320f04ee84">
 
