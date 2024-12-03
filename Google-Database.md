@@ -75,3 +75,41 @@ _**Pin-User-SpotifyTracks:**_
 
 
 ![Image 12-2-24 at 4 05 PM](https://github.com/user-attachments/assets/a598944c-2e2f-478d-8153-26c5bb942627)
+
+## Code Snippets:
+
+### 1. Storing User Data:
+
+<img width="1119" alt="Screenshot 2024-12-02 at 3 49 56 PM" src="https://github.com/user-attachments/assets/abdffbb8-6ed7-407e-b3c0-a26c439cff8e">
+
+
+***
+
+
+### 2. Storing Pin-Emotion:
+
+<img width="960" alt="Screenshot 2024-12-02 at 3 50 17 PM" src="https://github.com/user-attachments/assets/361a1c4e-5858-4e98-b557-df4dd23f15fd">
+
+***
+
+### 3. Storing Pin-User-SpotifyTracks:
+
+<img width="1123" alt="Screenshot 2024-12-02 at 3 50 50 PM" src="https://github.com/user-attachments/assets/d01e48ef-ce0d-446b-b0f2-380693c25f60">
+
+
+***
+
+
+### 4. Fetching Pin-User-SpotifyTracks from Database
+
+<img width="621" alt="Screenshot 2024-12-02 at 3 51 06 PM" src="https://github.com/user-attachments/assets/8ed505c6-efcb-40f1-b4f2-18b417fef0e3">
+
+***
+
+### 5. Delete Tracks:
+
+<img width="595" alt="Screenshot 2024-12-02 at 3 51 24 PM" src="https://github.com/user-attachments/assets/15177d9a-a402-4458-ae68-101cdc851034">
+
+
+
+ 
