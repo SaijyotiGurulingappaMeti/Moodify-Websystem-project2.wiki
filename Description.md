@@ -1,11 +1,11 @@
-* Screenshot showing history of commits:
+## Screenshot showing history of commits:
 
 <img width="1464" alt="Screenshot 2024-12-02 at 09 15 36" src="https://github.com/user-attachments/assets/f593604d-9e0e-4090-9c0e-4d2ff57c4048">
 
 
 ***
 
-* 5 screenshots taken over time showing the changes in your Issue board as work was done on the project:
+##  5 screenshots taken over time showing the changes in your Issue board as work was done on the project:
 
 
 
@@ -36,44 +36,67 @@
 ***
 
 
-* Major code file and its function.
+## Major code file and its function.
 
-Our major code file is: Server.js
+### Our major code file is: Server.js
 
 The following are its functionality: 
 
 1. **Pinterest API Integration**:
 
-* Users can log in with their Pinterest accounts to retrieve and store user details and saved pins in Firestore.
-* The /auth/login and /auth/pins endpoints handle authentication and pin fetching, including pagination support.
+*Enables users to log in using Pinterest credentials and access their saved pins.
+*The /auth/login endpoint manages user authentication via Pinterest.
+*The /auth/pins endpoint retrieves user pins with pagination support.
+*Stores user details and pins in Firestore for future use.
 
 2. **Google Vision API**:
 
-* Detects emotions from images (pins) through facial analysis using the Vision API.
-* Processes emotions like joy, sorrow, anger, and surprise and determines the most probable emotion.
+* Analyzes images (pins) to detect emotions using facial recognition.
+* Processes emotions like joy, sorrow, anger, and surprise.
+* Determines the dominant emotion from each image.
+* Sends emotion data to the AI model for generating personalized music preferences.
 
 3. **Generative AI Integration (Google Gemini)**:
 
-* Generates music attribute preferences (e.g., tempo, energy, danceability) based on detected emotions.
-* Recommends Spotify tracks using these attributes and the specified genre.
+* Translates detected emotions into music attributes (e.g., tempo, energy, danceability).
+* Uses these attributes to recommend suitable music genres and styles.
+* Queries the Gemini API to get personalized Spotify track recommendations.
+* Incorporates user-defined genres to fine-tune recommendations.
+
 
 4. **Spotify API Integration**:
 
-* Authenticates using client credentials and fetches detailed Spotify track data matching recommendations from the AI model.
+* Authenticates using the client credentials flow for secure API access.
+* Fetches detailed Spotify track data, including track names, artists, and previews.
+* Matches tracks with AI-generated preferences and user emotions.
+* Provides links and metadata for playing recommended tracks in the app.
+
 
 5. **Firestore Database**:
 
-* Stores user data, pin data, detected emotions, and associated Spotify track recommendations.
-* Supports operations like fetching, saving, updating, and deleting music data tied to specific pins and users.
+* Stores user profiles, Pinterest pins, detected emotions, and track recommendations.
+* Supports CRUD operations for music data linked to specific users and pins.
+* Enables efficient data retrieval and updates for personalized recommendations.
+* Helps track user interaction history and recommendation performance.
 
 6. **Session Management**:
 
-* Maintains user authentication state and access tokens for Pinterest and Spotify using express-session.
+* Manages user authentication sessions using express-session.
+* Stores access tokens for Pinterest and Spotify securely.
+* Ensures users remain logged in across requests with token refresh mechanisms.
+* Supports logout and session cleanup for security and efficiency.
 
 7. **Dynamic Music Recommendations**:
 
-* Combines emotion detection, AI-based music preference generation, and Spotify's vast music library to provide personalized song recommendations for each pin.
+* Combines emotion detection and AI-generated music preferences.
+* Leverages Spotify’s library to provide personalized song matches for each pin.
+* Adapts recommendations based on user interactions and updated data.
+* Offers real-time feedback on tracks to refine future recommendations.
+
 
 8. **RESTful APIs for Frontend**:
 
-* APIs for managing user sessions, retrieving pins, analyzing images, fetching recommended tracks, and managing database records for smooth frontend integration.
+* Provides endpoints for managing user sessions and retrieving saved pins.
+* Offers APIs to analyze image emotions and fetch recommended tracks.
+* Supports frontend operations like updating, deleting, and displaying data.
+* Ensures smooth communication between the frontend and backend services.
