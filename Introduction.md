@@ -1,6 +1,6 @@
 Welcome to the Moodify wiki!
 
-# **Proposal**
+# **Introduction**
 
 
 ***
