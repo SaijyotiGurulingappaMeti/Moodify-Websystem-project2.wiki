@@ -1,3 +1,5 @@
+# Part 1
+
 We chose Firestore as the database for Moodify due to its scalability, real-time data synchronization, and seamless integration with other Google Cloud services. Firestore’s NoSQL structure allows flexibility in storing and managing unstructured data, making it ideal for handling diverse user data such as images, metadata, and API responses.
 
 Firestore organizes data into collections and documents, offering a hierarchical and schema-less structure. 
